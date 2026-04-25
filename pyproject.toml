@@ -1,0 +1,40 @@
+[project]
+name = "gated-8"
+version = "0.1.0"
+description = "本体论驱动的 A 股选股研究框架（教学用最小实现）"
+authors = [{name = "Dongcheng Zhang"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "tushare>=1.4.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+gated-8 = "gated_8.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dario-github/gated-8-research"
+Documentation = "https://github.com/dario-github/gated-8-research#readme"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gated_8"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
